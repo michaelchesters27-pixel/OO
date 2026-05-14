@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gold Command Centre</title>
+  <!-- V1 admin-login-refresh-fixed -->
+  <style>
+    :root{
+      --bg:#060a12; --panel:#0e1726; --panel2:#111d31; --line:#23324a; --text:#f4f7fb; --muted:#9fb0ca;
+      --gold:#ffc533; --blue:#59a5ff; --cyan:#28d9e6; --green:#28d69a; --red:#ff4f64; --orange:#ff9b37;
+      --purple:#9b7cff; --shadow:0 24px 90px rgba(0,0,0,.45); --radius:28px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top left,#13233d 0,#060a12 38%,#03050a 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    .wrap{max-width:1240px;margin:0 auto;padding:34px 22px 54px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:16px}.logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--gold),#ff7a2d);display:grid;place-items:center;color:#130c00;font-weight:1000;box-shadow:0 16px 46px rgba(255,197,51,.26)}
+    h1{font-size:clamp(34px,5vw,58px);line-height:.95;margin:0;letter-spacing:-2px}.sub{margin-top:8px;color:#abc0dd;font-weight:700}.pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.pill{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:11px 15px;color:#d7e6fb;font-weight:900}.pill.live{border-color:rgba(40,214,154,.45);color:#b9ffe4}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px}.dot.off{background:var(--red)}
+    .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:18px}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,29,49,.96),rgba(9,15,27,.96));border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}.card.soft{background:rgba(13,21,36,.78)}
+    .section-title{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#a8c5ef;font-weight:1000;margin:0 0 16px}.hero-status{font-size:clamp(44px,7vw,82px);letter-spacing:-3px;line-height:.92;margin:0 0 12px;font-weight:1000}.summary{font-size:18px;color:#bdd1ee;line-height:1.5}.status-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:1000;text-transform:uppercase}.status-badge.pending{color:var(--gold);border-color:rgba(255,197,51,.45)}.status-badge.triggered{color:var(--blue);border-color:rgba(89,165,255,.5)}.status-badge.win{color:var(--green);border-color:rgba(40,214,154,.5)}.status-badge.loss{color:var(--red);border-color:rgba(255,79,100,.5)}.status-badge.expired{color:var(--orange);border-color:rgba(255,155,55,.5)}
+    .price-box{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.price{font-size:56px;font-weight:1000;letter-spacing:-2px}.price small{font-size:15px;color:var(--muted);display:block;letter-spacing:0;margin-bottom:4px}.spark{font-size:14px;color:#9eb5d1}.trade-card{border-radius:28px;border:1px solid rgba(255,197,51,.32);background:linear-gradient(135deg,rgba(255,197,51,.14),rgba(89,165,255,.08) 55%,rgba(255,255,255,.03));padding:24px;margin-top:18px}.trade-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.order{font-size:34px;font-weight:1000;letter-spacing:-1px}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.level{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:20px;padding:16px}.label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9eb5d1;font-weight:1000}.value{font-size:28px;font-weight:1000;margin-top:8px}.countdown{font-size:42px;font-weight:1000;color:var(--gold);letter-spacing:-1px;margin-top:10px}.alarm{margin-top:14px;border:1px solid rgba(255,197,51,.4);background:rgba(255,197,51,.12);border-radius:18px;padding:13px 15px;color:#ffe29b;font-weight:900;display:none}.alarm.active{display:block;animation:pulse 1.4s infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,197,51,0)}50%{box-shadow:0 0 32px rgba(255,197,51,.25)}}
+    .empty{border:1px dashed #34445f;border-radius:26px;padding:34px;text-align:center;color:#aac0dc}.empty strong{display:block;font-size:34px;color:#f6f8fc;margin-bottom:10px}
+    .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}.stat{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:20px;padding:15px}.stat .num{font-size:30px;font-weight:1000}.stat .cap{font-size:12px;color:#9fb0ca;text-transform:uppercase;letter-spacing:1.4px;font-weight:900}.stat.win .num{color:var(--green)}.stat.loss .num{color:var(--red)}
+    button,input,select{font:inherit}.btn{border:0;border-radius:16px;padding:13px 16px;font-weight:1000;cursor:pointer;color:#06101f;background:linear-gradient(135deg,var(--gold),#ff9b37)}.btn.secondary{background:#1a2638;color:#e6f0ff;border:1px solid var(--line)}.btn.danger{background:linear-gradient(135deg,#ff7080,#ff3b55);color:white}.btn.blue{background:linear-gradient(135deg,#5da7ff,#8f77ff);color:white}.btn:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .admin-toggle{position:fixed;right:22px;bottom:22px;z-index:20}.admin-panel{display:none;margin-top:18px}.admin-panel.open{display:block}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field span{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#a8c5ef;font-weight:1000}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:16px;background:#07101d;color:#f3f7ff;padding:13px 14px}.admin-note{color:#9fb0ca;font-size:14px;line-height:1.45}.history{display:grid;gap:10px;max-height:360px;overflow:auto;padding-right:5px}.row{display:grid;grid-template-columns:150px 1fr auto;gap:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:17px;padding:13px;align-items:center}.row .time{color:#b9c7dc;font-size:13px}.row .msg{font-weight:850}.row .tag{font-size:12px;font-weight:1000;border-radius:999px;padding:7px 10px;background:#17243a;color:#cfe0fa}.muted{color:#9fb0ca}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.mini{font-size:13px;color:#9fb0ca}.hidden{display:none!important}.admin-login-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.admin-status{border:1px solid var(--line);border-radius:999px;padding:10px 13px;font-size:13px;font-weight:1000;color:#d7e6fb;background:rgba(255,255,255,.05)}.admin-status.ok{color:#b9ffe4;border-color:rgba(40,214,154,.45)}.admin-status.bad{color:#ffbdc7;border-color:rgba(255,79,100,.45)}.locked-controls{opacity:.42;pointer-events:none;filter:grayscale(.25)}
+    @media(max-width:950px){.grid,.split{grid-template-columns:1fr}.levels,.stats{grid-template-columns:1fr 1fr}.pills{justify-content:flex-start}header{align-items:flex-start;flex-direction:column}.price{font-size:42px}.row{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<a href="/" style="position:fixed;z-index:99999;left:14px;bottom:14px;background:rgba(15,23,42,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 14px;text-decoration:none;font:700 13px system-ui,Arial;box-shadow:0 10px 30px rgba(0,0,0,.28)">← Main Hub</a>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">GC</div>
+        <div><h1>Gold Command Centre</h1><div class="sub">Referee-approved XAU/USD trade delivery • one clean trade slot</div></div>
+      </div>
+      <div class="pills">
+        <div class="pill live"><span class="dot" id="systemDot"></span><span id="systemText">Loading</span></div>
+        <div class="pill">XAU/USD <span id="topPrice">—</span></div>
+        <div class="pill">UK <span id="clock">—</span></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <p class="section-title">Current Valid Trade Idea</p>
+        <div id="mainTrade"></div>
+      </main>
+
+      <aside class="card soft">
+        <p class="section-title">Live Gold Price</p>
+        <div class="price-box">
+          <div><div class="price"><small>XAU/USD</small><span id="livePrice">—</span></div><div class="spark" id="priceUpdated">Waiting for Twelve Data…</div></div>
+        </div>
+        <div class="actions">
+          <button class="btn blue" id="enableAlerts">Enable Alerts</button>
+          <button class="btn secondary" id="refreshNow">Refresh</button>
+        </div>
+        <div class="mini" style="margin-top:12px">Alarm sounds while a Referee-approved pending order is counting down. It stops when the order triggers, expires, or is cancelled.</div>
+        <div class="mini" id="refreshFeedback" style="margin-top:10px">Ready.</div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:18px">
+      <p class="section-title">Performance Counter</p>
+      <div class="stats">
+        <div class="stat"><div class="num" id="statTriggered">0</div><div class="cap">Triggered</div></div>
+        <div class="stat win"><div class="num" id="statWins">0</div><div class="cap">Wins</div></div>
+        <div class="stat loss"><div class="num" id="statLosses">0</div><div class="cap">Losses</div></div>
+        <div class="stat"><div class="num" id="statRate">0%</div><div class="cap">Win Rate</div></div>
+        <div class="stat"><div class="num" id="statExpired">0</div><div class="cap">Expired</div></div>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="card soft">
+        <p class="section-title">Recent Decisions</p>
+        <div class="history" id="history"></div>
+      </section>
+      <section class="card soft">
+        <p class="section-title">System Health</p>
+        <div id="health" class="summary">Loading system health…</div>
+        <div class="actions"><button class="btn secondary" onclick="toggleAdmin()">Admin Area</button></div>
+      </section>
+    </div>
+
+    <section class="card admin-panel" id="adminPanel">
+      <p class="section-title">Admin Controls</p>
+      <div class="admin-note">Settings are admin-only. Customer view stays simple: live price, valid trade idea, countdown/status, and performance counters.</div>
+      <div class="admin-login-row" style="margin-top:16px">
+        <label class="field" style="min-width:260px"><span>Admin PIN</span><input id="adminPin" type="password" placeholder="Enter your admin PIN" /></label>
+        <button class="btn" id="adminSignIn" type="button">Sign In</button>
+        <button class="btn secondary" id="adminSignOut" type="button">Sign Out</button>
+        <div class="admin-status bad" id="adminLoginStatus">Signed out</div>
+      </div>
+      <div id="adminControls" class="locked-controls">
+      <div class="form-grid" style="margin-top:16px">
+        <label class="field"><span>System</span><select id="system_enabled"><option value="true">ON</option><option value="false">OFF</option></select></label>
+        <label class="field"><span>Pending Expiry Minutes</span><select id="pending_expiry_minutes"><option>15</option><option selected>30</option><option>45</option><option>60</option></select></label>
+        <label class="field"><span>Pending Check Interval</span><select id="pending_check_interval_minutes"><option selected>1</option><option>2</option><option>5</option></select></label>
+        <label class="field"><span>Triggered Monitor Interval</span><select id="triggered_monitor_interval_minutes"><option>1</option><option>2</option><option selected>5</option><option>10</option></select></label>
+        <label class="field"><span>Live Price Refresh Seconds</span><select id="live_price_refresh_seconds"><option>5</option><option selected>10</option><option>15</option><option>30</option><option>60</option></select></label>
+        <label class="field"><span>Alarm</span><select id="alarm_enabled"><option value="true">ON</option><option value="false">OFF</option></select></label>
+        <label class="field"><span>Alarm Repeat Seconds</span><select id="alarm_repeat_seconds"><option>5</option><option selected>12</option><option>20</option><option>30</option></select></label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="saveSettings">Save Admin Settings</button>
+        <button class="btn secondary" id="manualPrice">Manual Price Check</button>
+        <button class="btn danger" id="cancelTrade">Cancel Active Trade</button>
+        <button class="btn secondary" id="expireTrade">Expire Active Trade</button>
+      </div>
+      <div class="mini" id="adminResult" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+
+  <button class="btn admin-toggle" onclick="toggleAdmin()">Admin</button>
+
+<script>
+const $ = id => document.getElementById(id);
+let state = null, priceTimer = null, stateTimer = null, countdownTimer = null, audioCtx = null, alarmTimer = null, alertsEnabled = false;
+
+function fmt(n, d=2){ if(n===null||n===undefined||Number.isNaN(Number(n))) return '—'; return Number(n).toFixed(d); }
+function ukTime(){ return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/London'}).format(new Date()); }
+function timeLeft(iso){ const ms = new Date(iso).getTime() - Date.now(); if(ms<=0) return '00:00'; const m=Math.floor(ms/60000), s=Math.floor((ms%60000)/1000); return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
+function safeSet(id, text){ const el=$(id); if(el) el.textContent=text; }
+function toggleAdmin(){ $('adminPanel').classList.toggle('open'); }
+function getAdminPin(){ return sessionStorage.getItem('gc_admin_pin') || ''; }
+function setAdminSignedIn(isIn){
+  const status=$('adminLoginStatus');
+  const controls=$('adminControls');
+  if(isIn){ status.textContent='Signed in'; status.className='admin-status ok'; controls.classList.remove('locked-controls'); }
+  else { status.textContent='Signed out'; status.className='admin-status bad'; controls.classList.add('locked-controls'); }
+}
+async function verifyAndSignIn(){
+  const pin=$('adminPin').value.trim();
+  if(!pin){ $('adminResult').textContent='Enter your admin PIN first.'; return; }
+  $('adminResult').textContent='Checking PIN...';
+  try{
+    const res=await fetch('/.netlify/functions/command-admin-action',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({admin_pin:pin,action:'ping'})});
+    const data=await res.json();
+    if(data.ok){ sessionStorage.setItem('gc_admin_pin', pin); $('adminPin').value=''; setAdminSignedIn(true); $('adminResult').textContent='Admin signed in.'; }
+    else { sessionStorage.removeItem('gc_admin_pin'); setAdminSignedIn(false); $('adminResult').textContent=data.error || 'Wrong PIN.'; }
+  }catch(e){ $('adminResult').textContent='Sign in failed. Check /.netlify/functions/command-admin-action.'; }
+}
+function signOutAdmin(){ sessionStorage.removeItem('gc_admin_pin'); setAdminSignedIn(false); $('adminResult').textContent='Admin signed out.'; }
+function badge(status){ const c = status==='PENDING'?'pending':status==='TRIGGERED'?'triggered':status==='WIN'?'win':status==='LOSS'?'loss':status==='EXPIRED'?'expired':''; return `<span class="status-badge ${c}">${status || 'WAITING'}</span>`; }
+
+function renderTrade(trade){
+  if(!trade){
+    $('mainTrade').innerHTML = `<div class="empty"><strong>No Active Trade Idea</strong><div>Waiting for a Referee-approved setup.</div><div class="mini" style="margin-top:12px">Raw scanner ideas are not shown here. Only Referee-passed ideas reach the Command Centre.</div></div>`;
+    stopAlarm();
+    return;
+  }
+  const pending = trade.status === 'PENDING';
+  const triggered = trade.status === 'TRIGGERED';
+  const statusText = pending ? 'NOT TRIGGERED YET' : trade.status;
+  $('mainTrade').innerHTML = `
+    <div class="trade-card">
+      <div class="trade-head">
+        <div><div class="label">Valid Referee-Passed Idea</div><div class="order">${trade.symbol} ${trade.order_type}</div></div>
+        ${badge(pending ? 'PENDING' : trade.status)}
+      </div>
+      <div class="summary" style="margin-top:12px">Status: <strong>${statusText}</strong>${trade.source ? ` • Source: ${trade.source}` : ''}</div>
+      <div class="levels">
+        <div class="level"><div class="label">Entry</div><div class="value">${fmt(trade.entry)}</div></div>
+        <div class="level"><div class="label">Stop Loss</div><div class="value">${fmt(trade.stop_loss)}</div></div>
+        <div class="level"><div class="label">Take Profit</div><div class="value">${fmt(trade.take_profit)}</div></div>
+      </div>
+      ${pending ? `<div style="margin-top:18px"><div class="label">Expires In</div><div class="countdown" id="countdownValue">${timeLeft(trade.expires_at)}</div><div class="alarm active" id="alarmBanner">ALARM ACTIVE — pending order has not triggered yet</div></div>` : ''}
+      ${triggered ? `<div class="summary" style="margin-top:18px">Trade triggered. Countdown and alarm stopped. Monitoring TP / SL every few minutes.</div>` : ''}
+      ${trade.referee_summary ? `<div class="mini" style="margin-top:14px">${trade.referee_summary}</div>` : ''}
+    </div>`;
+  if(pending) startAlarm(); else stopAlarm();
+}
+
+function render(data){
+  state = data;
+  const s = data.settings || {};
+  const trade = data.active_trade || null;
+  $('systemText').textContent = s.system_enabled ? 'LIVE' : 'OFF';
+  $('systemDot').className = 'dot' + (s.system_enabled ? '' : ' off');
+  const c = data.counters || {};
+  $('statTriggered').textContent = c.triggered_trades ?? 0;
+  $('statWins').textContent = c.wins ?? 0;
+  $('statLosses').textContent = c.losses ?? 0;
+  $('statRate').textContent = `${c.win_rate ?? 0}%`;
+  $('statExpired').textContent = c.expired ?? 0;
+  renderTrade(trade);
+  $('health').innerHTML = `System: <strong>${s.system_enabled ? 'ON' : 'OFF'}</strong><br>One active trade slot only.<br>Pending expiry: <strong>${s.pending_expiry_minutes} minutes</strong><br>Triggered monitor interval: <strong>${s.triggered_monitor_interval_minutes} minutes</strong><br>Live price refresh: <strong>${s.live_price_refresh_seconds} seconds</strong>`;
+  const events = data.recent_events || [];
+  $('history').innerHTML = events.length ? events.map(e=>`<div class="row"><div class="time">${new Date(e.created_at).toLocaleString('en-GB')}</div><div class="msg">${e.message || e.event_type}</div><div class="tag">${e.status || e.event_type}</div></div>`).join('') : '<div class="muted">No events yet.</div>';
+  ['system_enabled','pending_expiry_minutes','pending_check_interval_minutes','triggered_monitor_interval_minutes','live_price_refresh_seconds','alarm_enabled','alarm_repeat_seconds'].forEach(id=>{
+    const el=$(id); if(el && s[id] !== undefined) el.value = String(s[id]);
+  });
+  resetPriceTimer();
+}
+
+async function loadStatus(){
+  try{
+    const res = await fetch('/.netlify/functions/command-status?ts=' + Date.now(), { cache: 'no-store' });
+    const data = await res.json();
+    if(data.ok){ render(data); return true; }
+    safeSet('refreshFeedback', 'Status refresh failed: ' + (data.error || 'unknown error'));
+    return false;
+  } catch(e){
+    console.error(e);
+    safeSet('refreshFeedback', 'Status refresh failed. Check /.netlify/functions/command-status.');
+    return false;
+  }
+}
+async function loadPrice(){
+  try{
+    const res = await fetch('/.netlify/functions/command-price?ts=' + Date.now(), { cache: 'no-store' });
+    const data = await res.json();
+    if(data.ok){
+      $('livePrice').textContent=fmt(data.price);
+      $('topPrice').textContent=fmt(data.price);
+      $('priceUpdated').textContent=`Last updated ${ukTime()}`;
+      return true;
+    }
+    $('priceUpdated').textContent='Price update failed: ' + (data.error || 'unknown error');
+    return false;
+  } catch(e){
+    $('priceUpdated').textContent='Price update failed';
+    return false;
+  }
+}
+function resetPriceTimer(){ if(priceTimer) clearInterval(priceTimer); const sec = Number(state?.settings?.live_price_refresh_seconds || 10); priceTimer=setInterval(loadPrice, sec*1000); }
+function startCountdown(){ if(countdownTimer) clearInterval(countdownTimer); countdownTimer=setInterval(()=>{ $('clock').textContent=ukTime(); const t=state?.active_trade; const el=$('countdownValue'); if(t?.status==='PENDING'&&el){ el.textContent=timeLeft(t.expires_at); if(timeLeft(t.expires_at)==='00:00') setTimeout(loadStatus,1000); } },1000); }
+function beep(){ if(!alertsEnabled || !(state?.settings?.alarm_enabled) || !(state?.active_trade?.status==='PENDING')) return; try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.frequency.value=880; g.gain.value=.08; o.connect(g); g.connect(audioCtx.destination); o.start(); setTimeout(()=>{o.stop();},450); }catch(e){} }
+function startAlarm(){ if(!alertsEnabled) return; if(alarmTimer) return; beep(); const sec=Number(state?.settings?.alarm_repeat_seconds || 12); alarmTimer=setInterval(beep, sec*1000); }
+function stopAlarm(){ if(alarmTimer){ clearInterval(alarmTimer); alarmTimer=null; } }
+
+$('enableAlerts').onclick = async ()=>{ alertsEnabled=true; try{ audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)(); await audioCtx.resume(); }catch(e){} $('enableAlerts').textContent='Alerts Enabled'; startAlarm(); };
+$('refreshNow').onclick = async ()=>{
+  const btn = $('refreshNow');
+  btn.disabled = true;
+  btn.classList.add('refresh-pulse');
+  btn.textContent = 'Refreshing...';
+  safeSet('refreshFeedback', 'Refreshing price, status, and monitor...');
+  const [statusOk, priceOk] = await Promise.all([loadStatus(), loadPrice()]);
+  let monitorOk = false;
+  try{
+    const res = await fetch('/.netlify/functions/command-monitor?ts=' + Date.now(), { cache: 'no-store' });
+    const data = await res.json();
+    monitorOk = !!data.ok;
+  }catch(e){}
+  setTimeout(loadStatus, 500);
+  safeSet('refreshFeedback', `Refresh complete — status ${statusOk ? 'OK' : 'FAILED'}, price ${priceOk ? 'OK' : 'FAILED'}, monitor ${monitorOk ? 'OK' : 'checked'}.`);
+  btn.textContent = 'Refresh';
+  btn.classList.remove('refresh-pulse');
+  btn.disabled = false;
+};
+$('saveSettings').onclick = async ()=>{
+  const pin=getAdminPin(); if(!pin){ $('adminResult').textContent='Sign in first.'; return; } const body={ admin_pin:pin };
+  ['system_enabled','alarm_enabled'].forEach(id=>body[id]=$(id).value==='true');
+  ['pending_expiry_minutes','pending_check_interval_minutes','triggered_monitor_interval_minutes','live_price_refresh_seconds','alarm_repeat_seconds'].forEach(id=>body[id]=Number($(id).value));
+  const res=await fetch('/.netlify/functions/command-settings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}); const data=await res.json(); $('adminResult').textContent=data.ok?'Settings saved.':data.error; loadStatus();
+};
+async function adminAction(action){ const pin=getAdminPin(); if(!pin){ $('adminResult').textContent='Sign in first.'; return; } const res=await fetch('/.netlify/functions/command-admin-action',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({admin_pin:pin,action})}); const data=await res.json(); $('adminResult').textContent=data.ok?`Action complete: ${action}`:(data.error || 'Action failed'); if(data.status===401){ signOutAdmin(); } loadStatus(); }
+$('adminSignIn').onclick=verifyAndSignIn; $('adminSignOut').onclick=signOutAdmin; setAdminSignedIn(!!getAdminPin());
+$('manualPrice').onclick=()=>adminAction('manual_price_check'); $('cancelTrade').onclick=()=>adminAction('cancel_trade'); $('expireTrade').onclick=()=>adminAction('expire_trade');
+
+loadStatus(); loadPrice(); startCountdown(); stateTimer=setInterval(loadStatus, 15000); setInterval(()=>fetch('/.netlify/functions/command-monitor').then(()=>setTimeout(loadStatus,500)).catch(()=>{}), 60000);
+</script>
+</body>
+</html>

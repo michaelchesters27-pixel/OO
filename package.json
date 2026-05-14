@@ -1,0 +1,18 @@
+{
+  "name": "gold-scanner-suite-combined",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Combined Gold Command Centre, Referee, Pressure, Expansion and Liquidity Scanner site.",
+  "scripts": {
+    "build": "echo 'Static combined site - no build step'",
+    "check": "node --check netlify/functions/*.js && node --check netlify/functions/*-lib/*.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "luxon": "^3.5.0"
+  },
+  "devDependencies": {}
+}

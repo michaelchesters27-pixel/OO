@@ -1,0 +1,55 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/state"
+  to = "/.netlify/functions/state"
+  status = 200
+
+[[redirects]]
+  from = "/api/status"
+  to = "/.netlify/functions/state"
+  status = 200
+
+[[redirects]]
+  from = "/api/manual-scan"
+  to = "/.netlify/functions/manual-scan"
+  status = 200
+
+[[redirects]]
+  from = "/api/scan"
+  to = "/.netlify/functions/scan"
+  status = 200
+
+[[redirects]]
+  from = "/api/evaluate"
+  to = "/.netlify/functions/evaluate"
+  status = 200
+
+[[redirects]]
+  from = "/api/history"
+  to = "/.netlify/functions/history"
+  status = 200
+
+[[redirects]]
+  from = "/api/settings"
+  to = "/.netlify/functions/settings"
+  status = 200
+
+[[redirects]]
+  from = "/api/save-settings"
+  to = "/.netlify/functions/save-settings"
+  status = 200
+
+[[redirects]]
+  from = "/api/reset-settings"
+  to = "/.netlify/functions/reset-settings"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"
+
+# Netlify wakes this every 5 minutes. The function checks dashboard settings first.
+[functions."scheduled-scan"]
+  schedule = "*/5 * * * *"

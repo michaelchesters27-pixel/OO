@@ -1,0 +1,179 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAUUSD Pressure Scanner</title>
+<style>
+:root{--bg:#070b14;--card:#101827d9;--card2:#17122bd9;--line:#2c3852;--text:#eef5ff;--muted:#9db5d4;--a:#60a5fa;--b:#a78bfa;--c:#22d3ee;--warn:#f59e0b;--bad:#fb7185;--good:#34d399}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 0 0,#12325b,#070b14 36%),radial-gradient(circle at 100% 0,#341e54,transparent 35%),linear-gradient(135deg,#07111f,#0b1020);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}.wrap{max-width:1240px;margin:0 auto;padding:28px}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:22px}.brand{display:flex;gap:16px;align-items:center}.logo{width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-weight:950;font-size:20px;box-shadow:0 18px 55px #0007}.h1{font-size:42px;line-height:1;font-weight:950;letter-spacing:-1.7px}.sub{color:var(--muted);margin-top:8px}.pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.pill{border:1px solid var(--line);background:#ffffff10;border-radius:999px;padding:10px 13px;color:#dcecff;font-weight:800;font-size:13px}.grid{display:grid;grid-template-columns:1.45fr .75fr;gap:18px}.card{border:1px solid var(--line);background:linear-gradient(180deg,var(--card),#090d18d9);border-radius:28px;padding:22px;box-shadow:0 24px 80px #0009}.purple{background:linear-gradient(180deg,var(--card2),#090d18d9)}.label{color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.12em;font-weight:900}.state{font-size:55px;font-weight:950;letter-spacing:-2px;margin:8px 0 8px}.summary{color:#c3d6f0;line-height:1.55}.meters{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.meter{background:#07101faa;border:1px solid var(--line);border-radius:18px;padding:14px}.mrow{display:flex;justify-content:space-between;font-weight:900;font-size:14px}.bar{height:11px;background:#111827;border-radius:999px;overflow:hidden;margin-top:10px}.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--a),var(--c),var(--b));border-radius:999px;transition:width .4s ease}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{border:1px solid var(--line);background:#ffffff08;border-radius:18px;padding:14px}.big{font-size:22px;font-weight:950;margin-top:5px}input,select,button{width:100%;border:1px solid var(--line);background:#090d18;color:white;border-radius:15px;padding:14px 16px;font-weight:850;margin:7px 0 13px}button{cursor:pointer;background:linear-gradient(90deg,var(--a),var(--b));border:0;margin-top:14px}.ghost{background:#0d1422;border:1px solid var(--line)}.mini{font-size:12px;color:var(--muted);line-height:1.45}.list{margin-top:18px;display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:16px;padding:14px;background:#080d16aa;display:grid;grid-template-columns:135px 1fr 86px 88px;gap:12px;align-items:center}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:#d8e8ff;background:#ffffff10;font-weight:900;text-align:center}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.footer{color:#7388a7;text-align:center;margin-top:26px}.note{border:1px solid #33415e;background:#0b1220;border-radius:18px;padding:14px;margin-top:12px;color:#c3d6f0}@media(max-width:900px){.grid{grid-template-columns:1fr}.meters,.stats{grid-template-columns:1fr}.state{font-size:38px}.h1{font-size:34px}.top{align-items:flex-start;flex-direction:column}.item{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="/" style="position:fixed;z-index:99999;left:14px;bottom:14px;background:rgba(15,23,42,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 14px;text-decoration:none;font:700 13px system-ui,Arial;box-shadow:0 10px 30px rgba(0,0,0,.28)">← Main Hub</a>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">XP</div>
+      <div>
+        <div class="h1">XAUUSD Pressure Scanner</div>
+        <div class="sub">Pressure, compression, trap-risk and intent scanner for Gold</div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill">Europe/London</span>
+      <span class="pill" id="clock">--:--:--</span>
+      <span class="pill" id="status">Loading</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="label">Current Market State</div>
+      <div class="state" id="marketState">Collecting Data</div>
+      <div class="summary" id="summary">Run a pressure scan or wait for the background heartbeat.</div>
+
+      <div class="meters">
+        <div class="meter"><div class="mrow"><span>Pressure</span><span id="pressureVal">0%</span></div><div class="bar"><div class="fill" id="pressureFill"></div></div></div>
+        <div class="meter"><div class="mrow"><span>Compression</span><span id="compressionVal">0%</span></div><div class="bar"><div class="fill" id="compressionFill"></div></div></div>
+        <div class="meter"><div class="mrow"><span>Bullish Pressure</span><span id="bullVal">0%</span></div><div class="bar"><div class="fill" id="bullFill"></div></div></div>
+        <div class="meter"><div class="mrow"><span>Bearish Pressure</span><span id="bearVal">0%</span></div><div class="bar"><div class="fill" id="bearFill"></div></div></div>
+        <div class="meter"><div class="mrow"><span>Expansion Threat</span><span id="expVal">0%</span></div><div class="bar"><div class="fill" id="expFill"></div></div></div>
+        <div class="meter"><div class="mrow"><span>Trap Risk</span><span id="trapVal">0%</span></div><div class="bar"><div class="fill" id="trapFill"></div></div></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="label">Symbol</div><div class="big" id="symbolBox">XAU/USD</div></div>
+        <div class="stat"><div class="label">Price</div><div class="big" id="priceBox">--</div></div>
+        <div class="stat"><div class="label">Intent</div><div class="big" id="intentBox">--</div></div>
+        <div class="stat"><div class="label">Mode</div><div class="big" id="modeBox">--</div></div>
+      </div>
+
+      <button onclick="runScan()">Run Pressure Scan Now</button>
+      <div class="mini" id="lastScan">No scan result yet.</div>
+    </section>
+
+    <section class="card purple">
+      <div class="label">Runtime Settings</div>
+      <p class="summary">The background heartbeat is adjustable. Event-triggered scans will still run immediately when Liquidity or Expansion sends a trade idea.</p>
+
+      <label class="mini">Symbol</label>
+      <input id="symbolInput" value="XAU/USD">
+
+      <label class="mini">Background Scan Interval</label>
+      <select id="scanInterval">
+        <option value="0">OFF — event triggered only</option>
+        <option value="5">5 minutes</option>
+        <option value="10">10 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+        <option value="60">60 minutes</option>
+      </select>
+
+      <label class="mini">Pressure alert threshold</label>
+      <input id="pressureThreshold" type="number" value="70">
+
+      <label class="mini">Compression threshold</label>
+      <input id="compressionThreshold" type="number" value="65">
+
+      <label class="mini">Trap alert threshold</label>
+      <input id="trapThreshold" type="number" value="70">
+
+      <button onclick="saveSettings()">Save Settings</button>
+      <button class="ghost" onclick="testHeartbeat()">Test Heartbeat Check</button>
+
+      <div class="note">
+        <b>Locked rule:</b><br>
+        Heartbeat default = 15 minutes.<br>
+        Trade idea trigger = instant pressure read.
+      </div>
+      <div class="mini" id="settingsMsg"></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:18px">
+    <div class="label">Recent Pressure Reads</div>
+    <div class="list" id="history"><div class="summary">No history loaded yet.</div></div>
+  </section>
+
+  <div class="footer">XAUUSD Pressure Scanner V2 • Adjustable heartbeat + event-trigger ready</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function setMeter(name,v){const val=Number(v||0);$(name+'Val').textContent=val+'%';$(name+'Fill').style.width=val+'%'}
+function clock(){ $('clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date());}
+setInterval(clock,1000);clock();
+function scanMode(scan){ return scan?.raw?.scan_mode || 'manual'; }
+function modeLabel(mode){ if(mode==='event_triggered')return 'Triggered'; if(mode==='heartbeat')return 'Heartbeat'; return 'Manual'; }
+function paint(scan){
+  if(!scan)return;
+  $('status').textContent='Live';
+  $('marketState').textContent=scan.market_state||'Neutral';
+  $('summary').textContent=scan.summary||'';
+  $('symbolBox').textContent=scan.symbol||'XAU/USD';
+  $('priceBox').textContent=scan.price?Number(scan.price).toFixed(2):'--';
+  $('intentBox').textContent=(scan.body_intent_score??'--')+'%';
+  $('modeBox').textContent=modeLabel(scanMode(scan));
+  setMeter('pressure',scan.pressure_score);
+  setMeter('compression',scan.compression_score);
+  setMeter('bull',scan.bullish_pressure);
+  setMeter('bear',scan.bearish_pressure);
+  setMeter('exp',scan.expansion_threat);
+  setMeter('trap',scan.trap_risk);
+  $('lastScan').textContent='Last scan: '+(scan.london_time||scan.created_at)+' • '+modeLabel(scanMode(scan));
+}
+async function load(){
+  try{
+    let r=await fetch('/.netlify/functions/pressure-status');let j=await r.json();
+    if(!j.ok) throw new Error(j.error||'Status failed');
+    if(j.settings){
+      $('symbolInput').value=j.settings.symbol||'XAU/USD';
+      $('scanInterval').value=String(j.settings.scan_interval_minutes ?? 15);
+      $('pressureThreshold').value=j.settings.pressure_alert_threshold||70;
+      $('compressionThreshold').value=j.settings.compression_threshold||65;
+      $('trapThreshold').value=j.settings.trap_alert_threshold||70;
+    }
+    paint(j.latest);
+    await history();
+  }catch(e){$('status').textContent='Check backend';$('lastScan').textContent=e.message;}
+}
+async function runScan(){
+  $('status').textContent='Scanning...';
+  let r=await fetch('/.netlify/functions/pressure-scan'); let j=await r.json();
+  if(!j.ok){$('status').textContent='Error';$('lastScan').textContent=j.error;return;}
+  paint(j.scan); await history();
+}
+async function testHeartbeat(){
+  $('status').textContent='Checking heartbeat...';
+  let r=await fetch('/.netlify/functions/pressure-heartbeat'); let j=await r.json();
+  if(!j.ok){$('status').textContent='Heartbeat error';$('settingsMsg').textContent=j.error;return;}
+  $('settingsMsg').textContent = j.skipped ? j.reason : 'Heartbeat scan completed.';
+  if(j.scan) paint(j.scan);
+  await history();
+}
+async function saveSettings(){
+  const body={
+    symbol:$('symbolInput').value,
+    scan_interval_minutes:+$('scanInterval').value,
+    pressure_alert_threshold:+$('pressureThreshold').value,
+    compression_threshold:+$('compressionThreshold').value,
+    trap_alert_threshold:+$('trapThreshold').value
+  };
+  let r=await fetch('/.netlify/functions/pressure-settings',{method:'POST',body:JSON.stringify(body)}); let j=await r.json();
+  $('status').textContent=j.ok?'Settings saved':'Save error';
+  $('settingsMsg').textContent=j.ok?'Saved. Background heartbeat now uses this interval.':(j.error||'Could not save settings.');
+}
+async function history(){
+  let r=await fetch('/.netlify/functions/pressure-history'); let j=await r.json();
+  const scans=j.scans||[];
+  $('history').innerHTML=scans.length?scans.slice(0,12).map(s=>{
+    const mode=modeLabel(scanMode(s));
+    const risk=(s.trap_risk||0)>=70?'bad':((s.trap_risk||0)>=55?'warn':'good');
+    return `<div class="item"><div>${s.london_time||''}<br><span class="mini">${mode}</span></div><div><b>${s.market_state||'Neutral'}</b><br><span class="summary">${s.summary||''}</span></div><div><span class="tag">${s.pressure_score||0}%</span></div><div><span class="tag ${risk}">Trap ${s.trap_risk||0}%</span></div></div>`
+  }).join(''):'<div class="summary">No history yet.</div>';
+}
+load(); setInterval(load,60000);
+</script>
+</body>
+</html>

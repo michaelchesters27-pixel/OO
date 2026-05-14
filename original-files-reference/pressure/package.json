@@ -1,0 +1,1 @@
+{"scripts":{"build":"mkdir -p dist && cp -r public/* dist/"},"dependencies":{"@supabase/supabase-js":"latest"},"devDependencies":{}}

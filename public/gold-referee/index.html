@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gold Referee V3</title>
+  <style>
+    :root {
+      --bg:#050814; --panel:#0b1220; --panel2:#101a2e; --line:rgba(148,163,184,.18);
+      --text:#e5edf8; --muted:#93a4b8; --gold:#f7c948; --green:#22c55e; --red:#ef4444;
+      --blue:#38bdf8; --orange:#fb923c; --purple:#a78bfa;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:
+      radial-gradient(circle at top left,rgba(247,201,72,.14),transparent 32%),
+      radial-gradient(circle at 80% 10%,rgba(56,189,248,.10),transparent 28%),
+      linear-gradient(135deg,#050814,#0a1020 46%,#050814);color:var(--text);min-height:100vh}
+    .wrap{max-width:1220px;margin:0 auto;padding:22px}.top{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--gold),#f97316);box-shadow:0 18px 45px rgba(247,201,72,.18);display:grid;place-items:center;color:#111827;font-weight:950}
+    h1{font-size:clamp(28px,4vw,48px);margin:0;letter-spacing:-.05em;line-height:1}.sub{margin:6px 0 0;color:var(--muted);font-weight:650}.badge-row{display:flex;gap:8px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:900;color:#dbeafe}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.dot.on{background:var(--green);box-shadow:0 0 0 5px rgba(34,197,94,.12)}.dot.off{background:var(--red);box-shadow:0 0 0 5px rgba(239,68,68,.12)}
+    .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(2,6,23,.86));border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.28);padding:22px}.card h2{margin:0 0 12px;font-size:18px;letter-spacing:-.02em}.decision{font-size:clamp(26px,4vw,44px);font-weight:950;letter-spacing:-.055em;line-height:1.05;margin:14px 0}.summary{color:var(--muted);line-height:1.45;font-weight:650}.grid{display:grid;gap:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:16px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.035)}.label{color:var(--muted);font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.09em}.value{font-size:28px;font-weight:950;margin-top:8px;letter-spacing:-.04em}.small{font-size:12px;color:var(--muted);line-height:1.35}.bar{height:14px;background:rgba(148,163,184,.15);border-radius:99px;overflow:hidden;border:1px solid rgba(148,163,184,.14);margin-top:11px}.fill{height:100%;border-radius:99px;width:0;transition:width .3s}.green{background:linear-gradient(90deg,#16a34a,#22c55e)}.red{background:linear-gradient(90deg,#dc2626,#ef4444)}.blue{background:linear-gradient(90deg,#0284c7,#38bdf8)}.gold{background:linear-gradient(90deg,#eab308,#f7c948)}.purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+    .split{position:relative;height:48px;border-radius:999px;background:linear-gradient(90deg,rgba(247,201,72,.9),rgba(148,163,184,.18) 50%,rgba(56,189,248,.9));border:1px solid var(--line);margin-top:14px}.split:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.5)}.marker{position:absolute;top:5px;width:38px;height:38px;border-radius:50%;background:white;border:4px solid #0b1220;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:translateX(-50%);transition:left .3s}.splitlabels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:900;margin-top:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:14px;padding:12px 14px;font-weight:950;cursor:pointer;background:linear-gradient(180deg,#facc15,#f59e0b);color:#111827;box-shadow:0 16px 35px rgba(245,158,11,.18)}button.secondary{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--line);box-shadow:none}button.danger{background:rgba(239,68,68,.16);color:#fecaca;border:1px solid rgba(239,68,68,.28);box-shadow:none}button.good{background:rgba(34,197,94,.16);color:#bbf7d0;border:1px solid rgba(34,197,94,.28);box-shadow:none}button:disabled{opacity:.55;cursor:not-allowed}.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label{display:block;color:var(--muted);font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}input,select{width:100%;border:1px solid var(--line);background:rgba(2,6,23,.62);color:var(--text);border-radius:14px;padding:12px;outline:none}.switch{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:16px;padding:13px}.switch input{width:auto;transform:scale(1.15)}.switch label{margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)}ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.55}li{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.pill{border-radius:999px;padding:5px 8px;font-weight:950;font-size:11px;display:inline-block}.approved{background:rgba(34,197,94,.16);color:#bbf7d0}.caution{background:rgba(251,146,60,.16);color:#fed7aa}.blocked{background:rgba(239,68,68,.16);color:#fecaca}.ignored{background:rgba(148,163,184,.16);color:#cbd5e1}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.footer{text-align:center;color:rgba(148,163,184,.75);font-size:12px;margin-top:24px}@media(max-width:980px){.hero,.two,.three,.four{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wrap{padding:14px}.form{grid-template-columns:1fr}.card{padding:16px;border-radius:20px}.hide-sm{display:none}}
+  </style>
+</head>
+<body>
+<a href="/" style="position:fixed;z-index:99999;left:14px;bottom:14px;background:rgba(15,23,42,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 14px;text-decoration:none;font:700 13px system-ui,Arial;box-shadow:0 10px 30px rgba(0,0,0,.28)">← Main Hub</a>
+
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo">RF</div><div><h1>Gold Referee V3</h1><p class="sub">Bias • Scanner Priority • Pressure-Triggered Final Judge</p></div></div>
+      <div class="badge-row">
+        <span class="badge"><span id="statusDot" class="dot"></span><span id="enabledBadge">Loading</span></span>
+        <span class="badge">Symbol <span id="symbolBadge">XAU/USD</span></span>
+        <span class="badge">UK time <span id="timeBadge">—</span></span>
+        <span class="badge">Price <span id="priceBadge">—</span></span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="card">
+        <div class="label">Current Referee Reading</div>
+        <div id="decisionText" class="decision">Loading…</div>
+        <div id="summaryText" class="summary">Loading referee state.</div>
+        <div class="actions">
+          <button id="runBtn">Run Referee Scan Now</button>
+          <button id="refreshBtn" class="secondary">Refresh</button>
+          <button id="toggleBtn" class="secondary">Toggle ON/OFF</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Schedule Status</h2>
+        <div class="metric"><div class="label">Session</div><div id="sessionVal" class="value">—</div><div id="nextScanVal" class="small">—</div></div>
+        <div style="height:12px"></div>
+        <div class="metric"><div class="label">Last Scan</div><div id="lastScanVal" class="value" style="font-size:20px">—</div><div class="small">OFF means fully inactive, including event triggers.</div></div>
+      </div>
+    </section>
+
+    <div style="height:18px"></div>
+    <section class="grid two">
+      <div class="card">
+        <h2>Bias Bar</h2>
+        <div class="grid two">
+          <div class="metric"><div class="label">Bullish</div><div id="bullScore" class="value">—%</div><div class="bar"><div id="bullFill" class="fill green"></div></div></div>
+          <div class="metric"><div class="label">Bearish</div><div id="bearScore" class="value">—%</div><div class="bar"><div id="bearFill" class="fill red"></div></div></div>
+        </div>
+        <div style="height:14px"></div>
+        <div class="metric"><div class="label">Bias Label</div><div id="biasLabel" class="value">—</div></div>
+      </div>
+      <div class="card">
+        <h2>Scanner Priority Meter</h2>
+        <div class="grid two">
+          <div class="metric"><div class="label">Liquidity Sweep</div><div id="liqScore" class="value">—%</div></div>
+          <div class="metric"><div class="label">Expansion Continuation</div><div id="expScore" class="value">—%</div></div>
+        </div>
+        <div class="split"><div id="priorityMarker" class="marker" style="left:50%"></div></div>
+        <div class="splitlabels"><span>Liquidity</span><span id="priorityLabel">—</span><span>Expansion</span></div>
+      </div>
+    </section>
+
+    <div style="height:18px"></div>
+    <section class="card">
+      <h2>Latest Event Decision</h2>
+      <div class="grid four">
+        <div class="metric"><div class="label">Decision</div><div id="eventDecision" class="value">—</div></div>
+        <div class="metric"><div class="label">Source</div><div id="eventSource" class="value">—</div></div>
+        <div class="metric"><div class="label">Direction</div><div id="eventDirection" class="value">—</div></div>
+        <div class="metric"><div class="label">Created</div><div id="eventTime" class="value" style="font-size:20px">—</div></div>
+      </div>
+      <p id="eventSummary" class="summary">No pressure-triggered trade idea evaluated yet.</p>
+    </section>
+
+    <div style="height:18px"></div>
+    <section class="grid two">
+      <div class="card"><h2>Bias Reasons</h2><ul id="biasReasons"></ul></div>
+      <div class="card"><h2>Priority Reasons</h2><ul id="priorityReasons"></ul></div>
+    </section>
+
+    <div style="height:18px"></div>
+    <section class="card">
+      <h2>Runtime Settings</h2>
+      <div class="form">
+        <div class="switch"><input type="checkbox" id="refereeEnabled"><label for="refereeEnabled">Referee ON</label></div>
+        <div class="switch"><input type="checkbox" id="runOutsideWindows"><label for="runOutsideWindows">Run outside windows</label></div>
+        <div class="switch"><input type="checkbox" id="allowEventTriggersOutsideWindows"><label for="allowEventTriggersOutsideWindows">Allow event triggers outside windows</label></div>
+        <div class="switch"><input type="checkbox" id="weekendScanning"><label for="weekendScanning">Weekend scanning</label></div>
+        <div><label>Window 1 Enabled</label><select id="window1Enabled"><option value="true">ON</option><option value="false">OFF</option></select></div>
+        <div><label>Window 1 Start</label><input id="window1Start" type="time"></div>
+        <div><label>Window 1 End</label><input id="window1End" type="time"></div>
+        <div><label>Scan Interval</label><select id="scanIntervalMinutes"><option>5</option><option>10</option><option selected>15</option><option>30</option><option>60</option></select></div>
+        <div><label>Window 2 Enabled</label><select id="window2Enabled"><option value="true">ON</option><option value="false">OFF</option></select></div>
+        <div><label>Window 2 Start</label><input id="window2Start" type="time"></div>
+        <div><label>Window 2 End</label><input id="window2End" type="time"></div>
+        <div><label>Score Expiry Minutes</label><input id="scoreExpiryMinutes" type="number" min="5" max="90"></div>
+        <div><label>Min Bias Confirm</label><input id="minBiasConfirm" type="number" min="50" max="90"></div>
+        <div><label>Min Priority Confirm</label><input id="minPriorityConfirm" type="number" min="50" max="90"></div>
+        <div><label>Trap Caution %</label><input id="maxTrapRiskCaution" type="number" min="40" max="90"></div>
+        <div><label>Trap Block %</label><input id="maxTrapRiskBlock" type="number" min="50" max="98"></div>
+      </div>
+      <div class="actions"><button id="saveSettingsBtn">Save Settings</button><button id="resetSettingsBtn" class="secondary">Reset Defaults</button></div>
+    </section>
+
+    <div style="height:18px"></div>
+    <section class="grid two">
+      <div class="card"><h2>Recent Referee Scans</h2><div style="overflow:auto"><table><thead><tr><th>Time</th><th>Bias</th><th>Priority</th><th>Decision</th><th>Trigger</th></tr></thead><tbody id="runsBody"></tbody></table></div></div>
+      <div class="card"><h2>Recent Event Decisions</h2><div style="overflow:auto"><table><thead><tr><th>Time</th><th>Source</th><th>Dir</th><th>Decision</th></tr></thead><tbody id="decisionsBody"></tbody></table></div></div>
+    </section>
+    <div class="footer">Gold Referee V3 • Europe/London • Twelve Data independent validation</div>
+  </div>
+<script>
+const $ = id => document.getElementById(id);
+let latestPayload = null;
+function fmtDate(v){ if(!v) return '—'; try { return new Date(v).toLocaleString('en-GB',{timeZone:'Europe/London',hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});} catch { return String(v);} }
+function safe(v, fb='—'){ return v === null || v === undefined || v === '' ? fb : String(v); }
+function num(v){ const n=Number(v); return Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):0; }
+function pill(decision){ const d=String(decision||'').toUpperCase(); const cls=d.includes('APPROVED')?'approved':d.includes('BLOCK')?'blocked':d.includes('CAUTION')?'caution':'ignored'; return `<span class="pill ${cls}">${safe(decision)}</span>`; }
+function list(el, arr){ el.innerHTML=''; const x=Array.isArray(arr)&&arr.length?arr:['No reasons stored yet.']; x.slice(0,8).forEach(t=>{const li=document.createElement('li');li.textContent=t;el.appendChild(li);}); }
+function render(payload){ latestPayload=payload; const s=payload.settings||{}, st=payload.state||{}, sch=payload.schedule||{};
+  $('enabledBadge').textContent=s.refereeEnabled?'ON':'OFF'; $('statusDot').className='dot '+(s.refereeEnabled?'on':'off'); $('symbolBadge').textContent=s.symbol||'XAU/USD'; $('timeBadge').textContent=st.market_snapshot?.localTime||'—'; $('priceBadge').textContent=safe(st.market_snapshot?.price);
+  $('decisionText').textContent=st.final_decision||'No referee decision yet'; $('summaryText').textContent=st.summary||'Run a manual scan or wait for the schedule.'; $('sessionVal').textContent=safe(sch.sessionName||st.session_name); $('nextScanVal').textContent=safe(sch.nextScanLabel); $('lastScanVal').textContent=fmtDate(st.last_scan_time);
+  const bull=num(st.bullish_score), bear=num(st.bearish_score), liq=num(st.liquidity_score), exp=num(st.expansion_score);
+  $('bullScore').textContent=bull?bull+'%':'—%'; $('bearScore').textContent=bear?bear+'%':'—%'; $('bullFill').style.width=bull+'%'; $('bearFill').style.width=bear+'%'; $('biasLabel').textContent=safe(st.bias_label);
+  $('liqScore').textContent=liq?liq+'%':'—%'; $('expScore').textContent=exp?exp+'%':'—%'; $('priorityLabel').textContent=safe(st.priority_label).replaceAll('_',' '); const total=Math.max(1,liq+exp); $('priorityMarker').style.left=Math.max(4,Math.min(96,100-((liq/total)*100)))+'%';
+  list($('biasReasons'), st.reasons?.bias); list($('priorityReasons'), st.reasons?.priority);
+  const ev=st.latest_event_decision || (payload.decisions&&payload.decisions[0]) || null; if(ev){ $('eventDecision').innerHTML=pill(ev.decision||ev.verdict); $('eventSource').textContent=safe(ev.source_scanner); $('eventDirection').textContent=safe(ev.direction); $('eventTime').textContent=fmtDate(ev.created_at); $('eventSummary').textContent=safe(ev.summary,'No summary.'); } else { $('eventDecision').textContent='—'; $('eventSource').textContent='—'; $('eventDirection').textContent='—'; $('eventTime').textContent='—'; $('eventSummary').textContent='No pressure-triggered trade idea evaluated yet.'; }
+  hydrate(s); renderRuns(payload.runs||[]); renderDecisions(payload.decisions||[]);
+}
+function hydrate(s){ $('refereeEnabled').checked=!!s.refereeEnabled; $('runOutsideWindows').checked=!!s.runOutsideWindows; $('allowEventTriggersOutsideWindows').checked=!!s.allowEventTriggersOutsideWindows; $('weekendScanning').checked=!!s.weekendScanning; $('window1Enabled').value=String(!!s.window1Enabled); $('window1Start').value=s.window1Start||'08:00'; $('window1End').value=s.window1End||'11:00'; $('window2Enabled').value=String(!!s.window2Enabled); $('window2Start').value=s.window2Start||'13:30'; $('window2End').value=s.window2End||'16:00'; $('scanIntervalMinutes').value=String(s.scanIntervalMinutes||15); $('scoreExpiryMinutes').value=s.scoreExpiryMinutes||20; $('minBiasConfirm').value=s.minBiasConfirm||65; $('minPriorityConfirm').value=s.minPriorityConfirm||65; $('maxTrapRiskCaution').value=s.maxTrapRiskCaution||62; $('maxTrapRiskBlock').value=s.maxTrapRiskBlock||78; }
+function renderRuns(runs){ const b=$('runsBody'); b.innerHTML=''; if(!runs.length){b.innerHTML='<tr><td colspan="5">No scans yet.</td></tr>';return;} runs.slice(0,20).forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td class="mono">${fmtDate(r.scan_time)}</td><td>${safe(r.bias_label)}<br><span class="small">B ${safe(r.bullish_score)} / S ${safe(r.bearish_score)}</span></td><td>${safe(r.priority_label).replaceAll('_',' ')}<br><span class="small">L ${safe(r.liquidity_score)} / E ${safe(r.expansion_score)}</span></td><td>${safe(r.final_decision)}<br><span class="small">${safe(r.summary,'')}</span></td><td>${safe(r.trigger_type)}</td>`; b.appendChild(tr);});}
+function renderDecisions(decisions){ const b=$('decisionsBody'); b.innerHTML=''; if(!decisions.length){b.innerHTML='<tr><td colspan="4">No event decisions yet.</td></tr>';return;} decisions.slice(0,20).forEach(d=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td class="mono">${fmtDate(d.created_at)}</td><td>${safe(d.source_scanner)}</td><td>${safe(d.direction)}</td><td>${pill(d.decision)}<br><span class="small">${safe(d.summary,'')}</span></td>`; b.appendChild(tr);});}
+async function load(){ const res=await fetch('/.netlify/functions/referee-state'); const p=await res.json(); if(!p.ok) throw new Error(p.error||'State failed'); render(p); }
+async function run(){ $('runBtn').disabled=true; $('runBtn').textContent='Scanning…'; try{ const res=await fetch('/.netlify/functions/referee-manual-scan'); const p=await res.json(); if(!p.ok) throw new Error(p.error||'Scan failed'); await load(); }catch(e){ alert(e.message); } finally { $('runBtn').disabled=false; $('runBtn').textContent='Run Referee Scan Now'; }}
+function settingsPayload(){ return { refereeEnabled:$('refereeEnabled').checked, runOutsideWindows:$('runOutsideWindows').checked, allowEventTriggersOutsideWindows:$('allowEventTriggersOutsideWindows').checked, weekendScanning:$('weekendScanning').checked, window1Enabled:$('window1Enabled').value==='true', window1Start:$('window1Start').value, window1End:$('window1End').value, window2Enabled:$('window2Enabled').value==='true', window2Start:$('window2Start').value, window2End:$('window2End').value, scanIntervalMinutes:Number($('scanIntervalMinutes').value), scoreExpiryMinutes:Number($('scoreExpiryMinutes').value), minBiasConfirm:Number($('minBiasConfirm').value), minPriorityConfirm:Number($('minPriorityConfirm').value), maxTrapRiskCaution:Number($('maxTrapRiskCaution').value), maxTrapRiskBlock:Number($('maxTrapRiskBlock').value) }; }
+async function save(){ $('saveSettingsBtn').disabled=true; try{ const res=await fetch('/.netlify/functions/referee-save-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(settingsPayload())}); const p=await res.json(); if(!p.ok) throw new Error(p.error||'Save failed'); await load(); }catch(e){ alert(e.message); } finally { $('saveSettingsBtn').disabled=false; }}
+async function reset(){ if(!confirm('Reset Referee V3 settings?')) return; $('resetSettingsBtn').disabled=true; try{ const res=await fetch('/.netlify/functions/referee-reset-settings',{method:'POST'}); const p=await res.json(); if(!p.ok) throw new Error(p.error||'Reset failed'); await load(); }catch(e){ alert(e.message); } finally { $('resetSettingsBtn').disabled=false; }}
+async function toggle(){ const current=!!latestPayload?.settings?.refereeEnabled; $('refereeEnabled').checked=!current; await save(); }
+$('runBtn').addEventListener('click',run); $('refreshBtn').addEventListener('click',()=>load().catch(e=>alert(e.message))); $('saveSettingsBtn').addEventListener('click',save); $('resetSettingsBtn').addEventListener('click',reset); $('toggleBtn').addEventListener('click',toggle);
+load().catch(e=>{ $('decisionText').textContent='Setup required'; $('summaryText').textContent=e.message; $('enabledBadge').textContent='Error'; $('statusDot').className='dot off';}); setInterval(()=>load().catch(()=>{}),30000);
+</script>
+</body>
+</html>

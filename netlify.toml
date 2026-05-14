@@ -1,0 +1,54 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions."command-monitor"]
+  schedule = "* * * * *"
+
+[functions."referee-scheduled-scan"]
+  schedule = "*/5 * * * *"
+
+[functions."pressure-heartbeat"]
+  schedule = "*/5 * * * *"
+
+[functions."liquidity-scan-active"]
+  schedule = "*/5 * * * 1-5"
+
+[functions."liquidity-scan-monitor"]
+  schedule = "*/5 * * * 1-5"
+
+[functions."expansion-scan-active"]
+  schedule = "*/5 * * * 1-5"
+
+[functions."expansion-scan-monitor"]
+  schedule = "*/5 * * * 1-5"
+
+# Optional tidy redirects for pages
+[[redirects]]
+  from = "/command"
+  to = "/command-centre/"
+  status = 301
+
+[[redirects]]
+  from = "/referee"
+  to = "/gold-referee/"
+  status = 301
+
+[[redirects]]
+  from = "/pressure"
+  to = "/pressure-scanner/"
+  status = 301
+
+[[redirects]]
+  from = "/expansion"
+  to = "/expansion-scanner/"
+  status = 301
+
+[[redirects]]
+  from = "/liquidity"
+  to = "/liquidity-scanner/"
+  status = 301

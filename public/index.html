@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gold Scanner Suite</title>
+  <style>
+    :root{color-scheme:dark;--bg:#050816;--panel:#0b1224;--panel2:#111a31;--text:#eef4ff;--muted:#96a4bd;--gold:#f6c65b;--line:rgba(255,255,255,.10)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top,#172341 0,#050816 42%,#03050c 100%);color:var(--text);min-height:100vh}
+    .wrap{max-width:1180px;margin:0 auto;padding:34px 18px 42px}
+    .hero{border:1px solid var(--line);background:linear-gradient(135deg,rgba(246,198,91,.13),rgba(17,26,49,.92));border-radius:28px;padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+    .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(246,198,91,.35);background:rgba(246,198,91,.10);color:var(--gold);padding:8px 12px;border-radius:999px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+    h1{font-size:clamp(32px,6vw,64px);line-height:1;margin:18px 0 10px;letter-spacing:-.05em}
+    .hero p{max-width:760px;color:var(--muted);font-size:18px;line-height:1.55;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px}
+    .card{min-height:220px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:linear-gradient(180deg,rgba(17,26,49,.96),rgba(8,13,26,.96));border-radius:24px;padding:22px;box-shadow:0 16px 44px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:space-between;transition:.18s transform,.18s border-color,.18s background}
+    .card:hover{transform:translateY(-4px);border-color:rgba(246,198,91,.55);background:linear-gradient(180deg,rgba(28,39,69,.98),rgba(10,15,30,.98))}
+    .eyebrow{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+    h2{font-size:21px;line-height:1.12;margin:12px 0 8px;letter-spacing:-.03em}
+    .card p{color:var(--muted);line-height:1.45;margin:0 0 18px;font-size:14px}
+    .card strong{color:var(--gold)}
+    .note{margin-top:18px;color:var(--muted);font-size:14px;line-height:1.5}
+    .note code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:8px;color:#fff}
+    @media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.wrap{padding:18px 12px 28px}.hero{padding:22px;border-radius:22px}.grid{grid-template-columns:1fr}.card{min-height:175px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Gold Command Suite</span>
+      <h1>One place for all 5 tools.</h1>
+      <p>Open the Command Centre, Referee, Pressure Scanner, Expansion Scanner, and Liquidity Scanner from this single hub. Each page keeps its own namespaced backend functions so the tools do not overwrite each other.</p>
+    </section>
+    <section class="grid">
+      <a class="card" href="/command-centre/">
+        <span class="eyebrow">Open tool</span>
+        <h2>Gold Command Centre</h2>
+        <p>Final approved trade display, pending order countdown, monitoring, admin controls.</p>
+        <strong>Open →</strong>
+      </a>
+
+      <a class="card" href="/gold-referee/">
+        <span class="eyebrow">Open tool</span>
+        <h2>Gold Referee</h2>
+        <p>Bias, priority, validation and final decision engine before Command Centre.</p>
+        <strong>Open →</strong>
+      </a>
+
+      <a class="card" href="/pressure-scanner/">
+        <span class="eyebrow">Open tool</span>
+        <h2>XAUUSD Pressure Scanner</h2>
+        <p>Independent pressure read, heartbeat scanner and event-triggered validation layer.</p>
+        <strong>Open →</strong>
+      </a>
+
+      <a class="card" href="/expansion-scanner/">
+        <span class="eyebrow">Open tool</span>
+        <h2>XAUUSD Expansion Continuation Scanner</h2>
+        <p>Continuation setup scanner wired into the pressure and referee pipeline.</p>
+        <strong>Open →</strong>
+      </a>
+
+      <a class="card" href="/liquidity-scanner/">
+        <span class="eyebrow">Open tool</span>
+        <h2>XAUUSD Liquidity Sweep Scanner</h2>
+        <p>Liquidity sweep setup scanner wired into the pressure and referee pipeline.</p>
+        <strong>Open →</strong>
+      </a>
+    </section>
+    <p class="note">Deploy this whole folder/ZIP to Netlify. Main function URLs are namespaced, for example <code>/.netlify/functions/liquidity-manual-scan</code>, <code>/.netlify/functions/pressure-trigger-pressure-read</code>, and <code>/.netlify/functions/command-referee-decision</code>.</p>
+  </main>
+</body>
+</html>

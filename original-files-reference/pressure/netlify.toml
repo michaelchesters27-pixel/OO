@@ -1,0 +1,43 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Background heartbeat runner.
+# Netlify calls this every 5 minutes, but the function checks the dashboard setting
+# and only performs a real pressure scan when the chosen interval is due.
+[functions."heartbeat"]
+  schedule = "*/5 * * * *"
+
+[[redirects]]
+  from = "/api/scan"
+  to = "/.netlify/functions/scan"
+  status = 200
+
+[[redirects]]
+  from = "/api/heartbeat"
+  to = "/.netlify/functions/heartbeat"
+  status = 200
+
+[[redirects]]
+  from = "/api/trigger-pressure-read"
+  to = "/.netlify/functions/trigger-pressure-read"
+  status = 200
+
+[[redirects]]
+  from = "/api/status"
+  to = "/.netlify/functions/status"
+  status = 200
+
+[[redirects]]
+  from = "/api/history"
+  to = "/.netlify/functions/history"
+  status = 200
+
+[[redirects]]
+  from = "/api/settings"
+  to = "/.netlify/functions/settings"
+  status = 200
